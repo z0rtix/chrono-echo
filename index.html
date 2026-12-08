@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#070912">
+  <title>Хроно-Эхо</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main class="game-shell" aria-label="Хроно-Эхо">
+    <canvas id="game" tabindex="0" aria-label="Игровое поле"></canvas>
+    <header class="hud" aria-live="polite">
+      <div class="hud-status"><span class="status-dot"></span><span id="status">ОЖИДАНИЕ</span></div>
+      <div class="timer-wrap"><span class="timer-label">ПЕТЛЯ</span><span id="timer">25.0</span><i class="timer-track"><b id="timer-fill"></b></i></div>
+      <div class="hud-right"><div class="quark-count"><span class="quark-glyph">◇</span><span id="quarks">0</span></div><div class="echo-slots" id="echo-slots" aria-label="Слоты эхо"></div><div class="hud-level" id="level-label">СЕКТОР: 1 / 12</div></div>
+    </header>
+    <button class="exit-map" id="exit-map" type="button" hidden>ВЫЙТИ НА КАРТУ</button>
+    <div class="hint" id="hint">ДОБЕРИСЬ ДО ПОРТАЛА</div>
+    <aside class="chronos" aria-label="Сообщения Хроноса"><div class="chronos-head"><i></i> ХРОНОС-ЯДРО</div><div id="chronos-log" aria-live="polite">СИСТЕМА ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</div></aside>
+    <div class="controls" aria-label="Сенсорное управление">
+      <div class="move-controls"><button class="touch-button" data-hold="left" aria-label="Влево">◀</button><button class="touch-button" data-hold="right" aria-label="Вправо">▶</button></div>
+      <div class="action-controls"><button class="touch-button jump-button" data-action="jump" aria-label="Прыжок"><span>▲</span><small>ПРЫЖОК</small></button><button class="touch-button loop-button" data-action="loop" aria-label="Петля времени"><span>⟲</span><small>ПЕТЛЯ</small></button><button class="touch-button clear-button" data-action="clear" aria-label="Сброс комнаты"><span>×</span><small>СБРОС</small></button></div>
+    </div>
+    <div class="screen" id="screen">
+      <div class="screen-card">
+        <div class="eyebrow">ПРОТОКОЛ СИНГУЛЯРНОСТИ <i></i> ОБЪЕКТ 07</div>
+        <h1 id="screen-title">ХРОНО-<b>ЭХО</b></h1>
+        <p id="screen-copy">Запиши свой путь. Оставь Эхо удерживать плиту.<br>Поднимись сквозь бесконечные сектора.</p>
+        <div class="perk-choices" id="perk-choices"></div>
+        <div class="menu-actions"><button id="start-button">НАЧАТЬ ТЕСТ <span>↗</span></button><button id="rogue-button" type="button">БЕСКОНЕЧНАЯ СИНГУЛЯРНОСТЬ</button></div>
+        <div class="key-guide">WASD — ДВИЖЕНИЕ <span>·</span> ПРОБЕЛ — ПРЫЖОК <span>·</span> R — ЭХО <span>·</span> Q — ОТМОТКА <span>·</span> F — ТЕЛЕПОРТ <span>·</span> X — СБРОС <span>·</span> ESC — ПАУЗА</div>
+      </div>
+    </div>
+    <div class="win-flash" id="win-flash"></div>
+    <div class="transition-shutters" id="shutters" aria-hidden="true"><i></i><i></i></div>
+    <div class="crt-overlay" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
